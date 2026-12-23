@@ -1,0 +1,56 @@
+[project]
+name = "defectvision"
+version = "0.1.0"
+description = "Finds scratches, dents and stains on surfaces: classical image processing against a small neural network, measured honestly"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Indrajeet Goudpatil" }]
+keywords = ["computer-vision", "defect-detection", "opencv", "pytorch", "onnx", "quality-control"]
+dependencies = ["numpy>=2.0", "onnxruntime>=1.20", "opencv-python-headless>=4.10"]
+
+[project.optional-dependencies]
+train = ["onnx>=1.17", "onnxscript>=0.1", "torch>=2.5"]
+
+[project.scripts]
+defectvision = "defectvision.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/defectvision"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["SIM905"]
+
+[tool.mypy]
+packages = ["defectvision"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "cv2.*", "torch.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# The normal build of torch for Linux has 3 GB of GPU libraries. The CPU is enough here.
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "torch-cpu", marker = "sys_platform != 'darwin'" }

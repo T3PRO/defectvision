@@ -1,0 +1,60 @@
+{
+ "New pictures, classical": {
+  "found": 477,
+  "bad": 793,
+  "false alarms": 6,
+  "good": 807,
+  "by kind": {
+   "scratch": 0.556,
+   "crack": 0.441,
+   "dent": 0.571,
+   "stain": 0.839
+  },
+  "by contrast": {
+   "12 to 23": 0.341,
+   "23 to 34": 0.655,
+   "34 to 45": 0.828
+  }
+ },
+ "New pictures, network": {
+  "found": 664,
+  "bad": 793,
+  "false alarms": 6,
+  "good": 807,
+  "by kind": {
+   "scratch": 0.813,
+   "crack": 0.902,
+   "dent": 0.655,
+   "stain": 0.98
+  },
+  "by contrast": {
+   "12 to 23": 0.627,
+   "23 to 34": 0.933,
+   "34 to 45": 0.969
+  }
+ },
+ "New material (wood), classical": {
+  "found": 43,
+  "bad": 401,
+  "false alarms": 0,
+  "good": 399
+ },
+ "New material (wood), network": {
+  "found": 335,
+  "bad": 401,
+  "false alarms": 4,
+  "good": 399
+ },
+ "Noisy camera, classical": {
+  "found": 186,
+  "bad": 416,
+  "false alarms": 2,
+  "good": 384
+ },
+ "Noisy camera, network": {
+  "found": 294,
+  "bad": 416,
+  "false alarms": 5,
+  "good": 384
+ }
+}
